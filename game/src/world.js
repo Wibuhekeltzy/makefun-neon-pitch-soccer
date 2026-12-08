@@ -1,6 +1,21 @@
 /* Neon Pitch world setup: crowd, formations, kickoff resets, match clock. */
-function makeCrowd(){crowd=[];for(let i=0;i<2600;i++){const top=rnd()<0.62;
-  crowd.push({x:rnd()*W,y:top?8+rnd()*72:H-84+rnd()*76,c:['#ffd166','#8ecae6','#f4f1de','#e07a5f','#81b29a','#f2cc8f','#a8dadc','#e5989b'][i%8],p:rnd()*6.28});}}
+function makeCrowd(){crowd=[];
+  // Tiered stands: neat rows of fans, Rovers blue on the left, Comets red on the
+  // right, mixed colours in the middle — reads as a crowd, not confetti.
+  const blues=['#7fd4ff','#2e9be6','#bfe9ff','#1b6fb8','#e8fbff'];
+  const reds=['#ff8a94','#e63946','#ffd9dc','#b81f30','#fff1f2'];
+  const mixed=['#f4f1de','#ffd166','#a8dadc','#e9c46a','#cfd8dc','#f2cc8f'];
+  const stands=[{y0:6,rows:7},{y0:H-76,rows:7}];
+  for(const st of stands)for(let row=0;row<st.rows;row++){
+    const y=st.y0+row*10.5,off=(row%2)*7;
+    for(let x=8+off;x<W-6;x+=13.5){
+      if(rnd()<0.10)continue; // the odd empty seat
+      const pal=x<W*0.36?blues:x>W*0.64?reds:mixed;
+      crowd.push({x:x+(rnd()-0.5)*4,y:y+(rnd()-0.5)*3,
+        c:pal[Math.floor(rnd()*pal.length)],p:rnd()*6.28,r:2.1+rnd()*0.9,row});
+    }
+  }
+}
 function homePos(team,f){const t=TEAMS[team];
   const x=t.dir>0?P.x+f[0]*P.w:P.x+P.w-f[0]*P.w;
   return{x,y:P.y+f[1]*P.h};}

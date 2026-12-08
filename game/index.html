@@ -15,6 +15,10 @@
   kbd{background:#16283f;border:1px solid #35597f;border-bottom-width:2px;border-radius:5px;padding:1px 6px;font:600 11px ui-monospace,monospace;color:#eaf4ff}
   button{background:#0e2a47;color:#eaf4ff;border:1px solid #3b6ea5;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer}
   button:hover{background:#16406b}
+  /* screenshot mode (?shot=…): pure game frame, no page chrome */
+  body.shot #wrap{padding:0;gap:0;background:#07111f}
+  body.shot #stage{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;border-radius:0;box-shadow:none}
+  body.shot #bar{display:none}
 </style>
 </head>
 <body>

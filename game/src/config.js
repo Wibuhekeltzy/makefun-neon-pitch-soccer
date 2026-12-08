@@ -9,6 +9,7 @@ const GOAL_H=132, GOAL_D=34;                  // goal mouth height / depth
 const MATCH_SECONDS=120;                      // real seconds = 90 match minutes
 const params=new URLSearchParams(location.search);
 const SHOT=params.get('shot')||params.get('state'); // screenshot hooks: kickoff|play|goal|fulltime
+if(SHOT)document.body.classList.add('shot'); // staged frames show the game only, no page chrome
 let seed=parseInt(params.get('seed')||'7',10)||7;
 function rnd(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;}
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);

@@ -21,8 +21,14 @@ function update(dt){
   let mx=(keys['d']||keys['arrowright']?1:0)-(keys['a']||keys['arrowleft']?1:0);
   let my=(keys['s']||keys['arrowdown']?1:0)-(keys['w']||keys['arrowup']?1:0);
   if(active.stun>0){mx=my=0;}
-  if(mx||my){const n=norm(mx,my);active.vx=n.x*active.speed*sprint;active.vy=n.y*active.speed*sprint;active.face=mx<0?-1:mx>0?1:active.face;}
-  else{active.vx*=0.72;active.vy*=0.72;}
+  // eased acceleration: snappy start, no instant direction snap, soft stop
+  const ease=1-Math.pow(0.0001,dt);
+  if(mx||my){const n=norm(mx,my);
+    active.vx=lerp(active.vx,n.x*active.speed*sprint,ease);
+    active.vy=lerp(active.vy,n.y*active.speed*sprint,ease);
+    active.face=mx<0?-1:mx>0?1:active.face;}
+  else{const damp=Math.pow(0.000001,dt);active.vx*=damp;active.vy*=damp;
+    if(Math.hypot(active.vx,active.vy)<4)active.vx=active.vy=0;}
   if(charging&&ball.owner===active)charge=clamp(charge+dt*1.5,0,1);
 
   for(const p of players){
@@ -49,7 +55,9 @@ function stepBall(dt,inNet){
     const dirx=sp>12?p.vx/sp:TEAMS[p.team].dir,diry=sp>12?p.vy/sp:0;
     ball.x=lerp(ball.x,p.x+dirx*ahead,0.55);ball.y=lerp(ball.y,p.y+10+diry*ahead,0.55);
     ball.spin+=sp*dt*0.05;
-    ball.trail.length=0;
+    // a fast dribble leaves a faint trail; walking pace clears it
+    if(sp>190){ball.trail.push({x:ball.x,y:ball.y});if(ball.trail.length>10)ball.trail.shift();}
+    else if(ball.trail.length)ball.trail.shift();
     return;
   }
   ball.trail.push({x:ball.x,y:ball.y});if(ball.trail.length>14)ball.trail.shift();
