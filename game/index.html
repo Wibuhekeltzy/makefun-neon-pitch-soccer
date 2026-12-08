@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Pitch — Starlight Cup</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#07111f;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#eef6ff;overflow:hidden}
+  #wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;background:radial-gradient(1200px 600px at 50% -10%,#173a63 0%,#07111f 60%)}
+  #stage{position:relative;width:min(1280px,98vw);aspect-ratio:16/9;max-height:calc(100vh - 54px);border-radius:14px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 0 1px rgba(140,200,255,.25)}
+  canvas{width:100%;height:100%;display:block;background:#1d7a3a;cursor:crosshair}
+  #bar{width:min(1280px,98vw);display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#b9d4f2;flex-wrap:wrap}
+  #bar b{color:#fff}
+  kbd{background:#16283f;border:1px solid #35597f;border-bottom-width:2px;border-radius:5px;padding:1px 6px;font:600 11px ui-monospace,monospace;color:#eaf4ff}
+  button{background:#0e2a47;color:#eaf4ff;border:1px solid #3b6ea5;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer}
+  button:hover{background:#16406b}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage"><canvas id="game" width="1280" height="720" aria-label="Neon Pitch soccer game"></canvas></div>
+  <div id="bar">
+    <div><b>Neon Pitch — Starlight Cup</b> &nbsp; <kbd>WASD</kbd> move · <kbd>Shift</kbd> sprint · mouse aim · <b>click / J</b> shoot (hold = power) · <b>right-click / K</b> pass · <kbd>Space</kbd> tackle · <kbd>Q</kbd> switch · <kbd>P</kbd> pause · <kbd>R</kbd> restart</div>
+    <div><button id="btn-start">▶ Kick off</button> <button id="btn-restart">↻ Restart</button> <button id="btn-sound">🔊 Sound</button></div>
+  </div>
+</div>
+<!-- Neon Pitch modules, loaded in order: config, world setup, audio, actions,
+     AI, simulation update, rendering, input, then main boot. -->
+<script src="src/config.js"></script>
+<script src="src/world.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/actions.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/update.js"></script>
+<script src="src/render.js"></script>
+<script src="src/input.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
