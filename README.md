@@ -1,5 +1,11 @@
 # Neon Pitch — Starlight Cup
 
+[![make.fun · best-soccer-game-20261207-1600](https://make.fun/badge/best-soccer-game-20261207-1600.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![rank](https://make.fun/badge/best-soccer-game-20261207-1600/Wibuhekeltzy/makefun-neon-pitch-soccer/rank.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![reward](https://make.fun/badge/best-soccer-game-20261207-1600/Wibuhekeltzy/makefun-neon-pitch-soccer/reward.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+
+Entry for the [make.fun bounty](https://make.fun/bounty/best-soccer-game-20261207-1600).
+
 A complete, original 7v7 arcade soccer game built for the make.fun
 "Make the best soccer game" bounty (`best-soccer-game-20261207-1600`).
 You lead the **Azure Rovers** against the AI **Crimson Comets** in the
